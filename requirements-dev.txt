@@ -1,0 +1,8 @@
+# Development and evaluation extras.
+pytest==9.2.0      # test suite
+reportlab==5.1.0   # BSD; only used to generate the synthetic sample and mock PDFs
+
+# Optional, not required for the default configuration:
+# pytesseract      OCR of scanned PDFs (also needs the Tesseract binary)
+# docling          layout-aware PDF/Word parsing (ingest.pdf_backend = "docling"); pulls in PyTorch
+# nvidia-ml-py     VRAM readings on NVIDIA GPUs

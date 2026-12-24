@@ -1,0 +1,63 @@
+# EdgeDoc Review — configuración.
+# Los valores por defecto están pensados para un portátil de 16 GB de RAM sin GPU dedicada.
+
+[paths]
+# Carpeta de datos (modelos, índice, copias de documentos, resultados).
+# Vacío = variable EDGEDOC_HOME o, si no existe, ~/EdgeDocReview.
+# Debe quedar FUERA de carpetas sincronizadas (OneDrive, Dropbox, Google Drive).
+home = ""
+
+[llm]
+backend = "llama_cpp"        # "llama_cpp" | "none" (modo extractivo, sin SLM)
+model = "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf"
+n_ctx = 6144                 # ventana de contexto en tokens; debe alojar k_final fragmentos de chunk_tokens + la respuesta
+n_threads = 0                # 0 = núcleos físicos - 1. Un valor mayor se recorta a ese límite: nunca se ocupa toda la CPU
+n_gpu_layers = 0             # 0 = solo CPU; -1 = todas las capas en GPU (requiere build con GPU)
+n_batch = 256
+max_tokens = 640             # longitud máxima de la respuesta
+temperature = 0.1
+no_think = false             # true para modelos con razonamiento conmutable (Qwen3)
+flash_attn = true            # atención flash; la exige la caché KV cuantizada
+kv_cache_type = "q8_0"       # f16 | q8_0 | q4_0. q8_0 reduce a la mitad la memoria de la caché de atención,
+                             # pero en CPU la lectura del prompt es más lenta; "f16" prioriza la velocidad
+
+[embeddings]
+backend = "llama_cpp"        # "llama_cpp" | "hashing" (sin modelo; pruebas)
+model = "granite-embedding-107m-multilingual-Q8_0.gguf"   # multilingüe, 384 dimensiones, Apache-2.0
+n_ctx = 512
+query_prefix = "auto"        # "auto" elige el prefijo según la familia del modelo (e5, bge)
+passage_prefix = "auto"
+batch_size = 16
+
+[ingest]
+pdf_backend = "pdfplumber"   # "pdfplumber" | "docling" (dependencia opcional)
+chunk_tokens = 600           # tamaño máximo de un fragmento de texto, en tokens
+overlap_tokens = 100         # tokens del final de un fragmento que se repiten al inicio del siguiente
+max_row_cards = 400          # filas por tabla con tarjeta semántica propia
+ocr = true                   # solo actúa si hay páginas sin texto y Tesseract está instalado
+ocr_lang = "spa+eng"
+fuzzy_entities = true
+
+[retrieval]
+mode = "hybrid+entity"       # dense | bm25 | hybrid | hybrid+entity
+k_dense = 20
+k_bm25 = 20
+k_final = 5                  # fragmentos que recibe el SLM (mínimo 5; un valor menor se eleva a 5)
+k_expand = 2                 # fragmentos adicionales traídos por enlaces de entidades entre documentos
+vector_backend = "auto"      # auto | sqlite-vec | numpy
+
+[router]
+use_llm = true               # el SLM clasifica solo cuando las reglas no son concluyentes
+
+[sql]
+enabled = true
+max_tables = 3
+max_rows = 40
+retries = 1
+
+[metrics]
+persist = true
+sample_interval_ms = 50
+
+[security]
+netguard = true

@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Never commit models, indexes or documents: they belong in the data folder (~/EdgeDocReview).
+*.gguf
+*.sqlite
+*.sqlite-journal
+data/
+models/
+uploads/
+results/
+wheelhouse/
+
+# Test workspace: your own test files stay on this machine. Only the generated mock files are versioned.
+Test_Documents/*
+!Test_Documents/mock/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

@@ -1,0 +1,9 @@
+# Text files are normalized to LF in the repository; Windows scripts keep CRLF in the working tree.
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.png binary

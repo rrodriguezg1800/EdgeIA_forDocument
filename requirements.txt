@@ -1,0 +1,12 @@
+# Runtime dependencies. All open source; versions are the ones the system was verified with.
+# llama-cpp-python: use the prebuilt CPU wheel so no compiler is needed:
+#   pip install -r requirements.txt --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.3.36     # MIT        local SLM + embedding runtime (llama.cpp)
+numpy==2.5.4                 # BSD        vectors
+sqlite-vec==0.1.9            # MIT/Apache vector search inside SQLite
+pdfplumber==0.11.10          # MIT        PDF text and tables
+python-docx==1.2.0           # MIT        Word documents
+openpyxl==3.1.5              # MIT        Excel workbooks
+RapidFuzz==3.14.6            # MIT        fuzzy entity matching
+psutil==7.2.2                # BSD        memory and CPU metrics
+PySide6-Essentials==6.12.0   # LGPL-3.0   native desktop interface; the app loads only QtCore, QtGui and QtWidgets
